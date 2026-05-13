@@ -1,0 +1,17 @@
+name: "glslang"
+description:
+    "Khronos-reference front end for GLSL/ESSL, partial front end for HLSL, and "
+    "a SPIR-V generator."
+
+third_party {
+  homepage: "https://github.com/khronosGroup/glslang"
+  identifier {
+    type: "Git"
+    value: "https://github.com/KhronosGroup/glslang.git"
+    primary_source: true
+    version: "389f0cff96936f5131180d06aa8a89cf1057389c"
+  }
+  version: "389f0cff96936f5131180d06aa8a89cf1057389c"
+  last_upgrade_date { year: 2026 month: 5 day: 13 }
+  license_type: RESTRICTED
+}

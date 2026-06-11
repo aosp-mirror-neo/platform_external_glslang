@@ -1,0 +1,120 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["external_glslang_license"],
+}
+
+license {
+    name: "external_glslang_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-Apache-2.0",
+        "SPDX-license-identifier-BSD",
+    ],
+    license_text: [
+        "LICENSE.txt",
+    ],
+}
+
+genrule {
+    name: "glslang_build_info_h",
+    srcs: [
+        "build_info.h.tmpl",
+        "CHANGES.md",
+    ],
+    out: ["glslang/build_info.h"],
+    tool_files: ["build_info.py"],
+    cmd: "python3 $(location build_info.py) $$(dirname $(location build_info.h.tmpl)) -i $(location build_info.h.tmpl) -o $(out)",
+}
+
+genrule {
+    name: "glslang_spirv_headers",
+    srcs: ["SPIRV/GlslangToSpv.h"],
+    out: ["glslang/SPIRV/GlslangToSpv.h"],
+    cmd: "cp $(in) $(out)",
+}
+
+cc_library_static {
+    name: "libglslang",
+    cflags: [
+        "-Wno-error",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-Wno-reorder-bits",
+    ],
+    rtti: true,
+    srcs: [
+        "SPIRV/GlslangToSpv.cpp",
+        "SPIRV/InReadableOrder.cpp",
+        "SPIRV/Logger.cpp",
+        "SPIRV/SpvBuilder.cpp",
+        "SPIRV/SpvPostProcess.cpp",
+        "SPIRV/SpvTools.cpp",
+        "SPIRV/disassemble.cpp",
+        "SPIRV/doc.cpp",
+        "glslang/CInterface/glslang_c_interface.cpp",
+        "glslang/GenericCodeGen/CodeGen.cpp",
+        "glslang/GenericCodeGen/Link.cpp",
+        "glslang/MachineIndependent/Constant.cpp",
+        "glslang/MachineIndependent/InfoSink.cpp",
+        "glslang/MachineIndependent/Initialize.cpp",
+        "glslang/MachineIndependent/IntermTraverse.cpp",
+        "glslang/MachineIndependent/Intermediate.cpp",
+        "glslang/MachineIndependent/ParseContextBase.cpp",
+        "glslang/MachineIndependent/ParseHelper.cpp",
+        "glslang/MachineIndependent/PoolAlloc.cpp",
+        "glslang/MachineIndependent/RemoveTree.cpp",
+        "glslang/MachineIndependent/Scan.cpp",
+        "glslang/MachineIndependent/ShaderLang.cpp",
+        "glslang/MachineIndependent/SpirvIntrinsics.cpp",
+        "glslang/MachineIndependent/SymbolTable.cpp",
+        "glslang/MachineIndependent/Versions.cpp",
+        "glslang/MachineIndependent/attribute.cpp",
+        "glslang/MachineIndependent/glslang_tab.cpp",
+        "glslang/MachineIndependent/intermOut.cpp",
+        "glslang/MachineIndependent/iomapper.cpp",
+        "glslang/MachineIndependent/limits.cpp",
+        "glslang/MachineIndependent/linkValidate.cpp",
+        "glslang/MachineIndependent/parseConst.cpp",
+        "glslang/MachineIndependent/preprocessor/Pp.cpp",
+        "glslang/MachineIndependent/preprocessor/PpAtom.cpp",
+        "glslang/MachineIndependent/preprocessor/PpContext.cpp",
+        "glslang/MachineIndependent/preprocessor/PpScanner.cpp",
+        "glslang/MachineIndependent/preprocessor/PpTokens.cpp",
+        "glslang/MachineIndependent/propagateNoContraction.cpp",
+        "glslang/MachineIndependent/reflection.cpp",
+        "glslang/OSDependent/Unix/ossource.cpp",
+    ],
+    generated_headers: [
+        "glslang_build_info_h",
+        "glslang_spirv_headers",
+    ],
+    export_generated_headers: [
+        "glslang_spirv_headers",
+    ],
+    local_include_dirs: [
+        ".",
+        "glslang/Public",
+        "glslang/Include",
+    ],
+    export_include_dirs: [
+        ".",
+        "glslang/Public",
+        "glslang/Include",
+        "SPIRV",
+    ],
+    sdk_version: "current",
+    stl: "libc++_static",
+}

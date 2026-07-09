@@ -118,3 +118,215 @@ cc_library_static {
     sdk_version: "current",
     stl: "libc++_static",
 }
+
+cc_defaults {
+    name: "glslang_defaults",
+    cpp_std: "c++17",
+    cflags: [
+        "-DENABLE_HLSL",
+        "-DENABLE_OPT=0",
+        "-DGLSLANG_OSINCLUDE_UNIX",
+    ],
+    cppflags: [
+        "-Wno-enum-enum-conversion",
+        "-Wno-implicit-fallthrough",
+        "-Wno-missing-field-initializers",
+        "-Wno-unused-variable",
+        "-Wno-implicit-int-conversion",
+        "-Wno-sign-conversion",
+        "-Wno-unused-parameter",
+        "-Wno-unused-but-set-variable",
+        "-Wno-shorten-64-to-32",
+    ],
+    host_supported: true,
+    export_include_dirs: [
+        ".",
+    ],
+    generated_headers: [
+        "glslang_build_info_h",
+    ],
+}
+
+cc_library_static {
+    name: "glslang_OSDependent",
+    defaults: [
+        "glslang_defaults",
+    ],
+    export_include_dirs: [
+        "glslang/OSDependent",
+    ],
+    srcs: [
+        "glslang/OSDependent/Unix/ossource.cpp",
+    ],
+}
+
+cc_library_static {
+    name: "glslang_GenericCodeGen",
+    defaults: [
+        "glslang_defaults",
+    ],
+    export_include_dirs: [
+        "glslang/GenericCodeGen",
+    ],
+    srcs: [
+        "glslang/GenericCodeGen/CodeGen.cpp",
+        "glslang/GenericCodeGen/Link.cpp",
+    ],
+}
+
+cc_library_static {
+    name: "glslang_MachineIndependent",
+    defaults: [
+        "glslang_defaults",
+    ],
+    export_include_dirs: [
+        "glslang/MachineIndependent",
+        "glslang/HLSL",
+    ],
+    srcs: [
+        "glslang/MachineIndependent/glslang_tab.cpp",
+        "glslang/MachineIndependent/attribute.cpp",
+        "glslang/MachineIndependent/Constant.cpp",
+        "glslang/MachineIndependent/iomapper.cpp",
+        "glslang/MachineIndependent/InfoSink.cpp",
+        "glslang/MachineIndependent/Initialize.cpp",
+        "glslang/MachineIndependent/IntermTraverse.cpp",
+        "glslang/MachineIndependent/Intermediate.cpp",
+        "glslang/MachineIndependent/ParseContextBase.cpp",
+        "glslang/MachineIndependent/ParseHelper.cpp",
+        "glslang/MachineIndependent/PoolAlloc.cpp",
+        "glslang/MachineIndependent/RemoveTree.cpp",
+        "glslang/MachineIndependent/Scan.cpp",
+        "glslang/MachineIndependent/ShaderLang.cpp",
+        "glslang/MachineIndependent/SpirvIntrinsics.cpp",
+        "glslang/MachineIndependent/SymbolTable.cpp",
+        "glslang/MachineIndependent/Versions.cpp",
+        "glslang/MachineIndependent/intermOut.cpp",
+        "glslang/MachineIndependent/limits.cpp",
+        "glslang/MachineIndependent/linkValidate.cpp",
+        "glslang/MachineIndependent/parseConst.cpp",
+        "glslang/MachineIndependent/reflection.cpp",
+        "glslang/MachineIndependent/preprocessor/Pp.cpp",
+        "glslang/MachineIndependent/preprocessor/PpAtom.cpp",
+        "glslang/MachineIndependent/preprocessor/PpContext.cpp",
+        "glslang/MachineIndependent/preprocessor/PpScanner.cpp",
+        "glslang/MachineIndependent/preprocessor/PpTokens.cpp",
+        "glslang/MachineIndependent/propagateNoContraction.cpp",
+        "glslang/HLSL/hlslAttributes.cpp",
+        "glslang/HLSL/hlslParseHelper.cpp",
+        "glslang/HLSL/hlslScanContext.cpp",
+        "glslang/HLSL/hlslOpMap.cpp",
+        "glslang/HLSL/hlslTokenStream.cpp",
+        "glslang/HLSL/hlslGrammar.cpp",
+        "glslang/HLSL/hlslParseables.cpp",
+    ],
+    static_libs: [
+        "glslang_OSDependent",
+        "glslang_GenericCodeGen",
+    ],
+}
+
+cc_library_static {
+    name: "glslang_glslang",
+    defaults: [
+        "glslang_defaults",
+    ],
+    export_include_dirs: [
+        "glslang",
+    ],
+    srcs: [
+        "glslang/CInterface/glslang_c_interface.cpp",
+    ],
+    static_libs: [
+        "glslang_OSDependent",
+        "glslang_MachineIndependent",
+    ],
+}
+
+cc_library_static {
+    name: "glslang_SPIRV",
+    defaults: [
+        "glslang_defaults",
+    ],
+    export_include_dirs: [
+        "SPIRV",
+    ],
+    srcs: [
+        "SPIRV/GlslangToSpv.cpp",
+        "SPIRV/InReadableOrder.cpp",
+        "SPIRV/Logger.cpp",
+        "SPIRV/SpvBuilder.cpp",
+        "SPIRV/SpvPostProcess.cpp",
+        "SPIRV/doc.cpp",
+        "SPIRV/SpvTools.cpp",
+        "SPIRV/disassemble.cpp",
+        "SPIRV/CInterface/spirv_c_interface.cpp",
+    ],
+    static_libs: [
+        "glslang_MachineIndependent",
+    ],
+}
+
+cc_library_static {
+    name: "glslang_SPVRemapper",
+    defaults: [
+        "glslang_defaults",
+    ],
+    export_include_dirs: [
+        "SPIRV",
+    ],
+    srcs: [
+        "SPIRV/doc.cpp",
+    ],
+}
+
+cc_library_static {
+    name: "glslang_ResourceLimits",
+    defaults: [
+        "glslang_defaults",
+    ],
+    export_include_dirs: [
+        "glslang/ResourceLimits",
+    ],
+    srcs: [
+        "glslang/ResourceLimits/ResourceLimits.cpp",
+        "glslang/ResourceLimits/resource_limits_c.cpp",
+    ],
+}
+
+genrule {
+    name: "glslang_intrinsic_h",
+    srcs: ["glslang/ExtensionHeaders/**/*"],
+    out: ["glslang/glsl_intrinsic_header.h"],
+    cmd: "in_files=($(in)); input_dir=$$(dirname $${in_files[0]}); " +
+        "python3 $(location gen_extension_headers.py) " +
+        "-i $${input_dir} " +
+        "-o $(location glslang/glsl_intrinsic_header.h)",
+    tool_files: ["gen_extension_headers.py"],
+}
+
+cc_binary_host {
+    name: "glslang",
+    visibility: ["//visibility:public"],
+    defaults: [
+        "glslang_defaults",
+    ],
+    srcs: [
+        "StandAlone/StandAlone.cpp",
+    ],
+    cppflags: [
+        "-DENABLE_OPT=0",
+        "-DENABLE_SPIRV=1",
+    ],
+    generated_headers: [
+        "glslang_intrinsic_h",
+    ],
+    static_libs: [
+        "glslang_SPIRV",
+        "glslang_glslang",
+        "glslang_ResourceLimits",
+        "glslang_MachineIndependent",
+        "glslang_GenericCodeGen",
+        "glslang_OSDependent",
+    ],
+}

@@ -9,9 +9,9 @@ third_party {
     type: "Git"
     value: "https://github.com/KhronosGroup/glslang.git"
     primary_source: true
-    version: "389f0cff96936f5131180d06aa8a89cf1057389c"
+    version: "f0bd0257c308b9a26562c1a30c4748a0219cc951"
   }
-  version: "389f0cff96936f5131180d06aa8a89cf1057389c"
+  version: "f0bd0257c308b9a26562c1a30c4748a0219cc951"
   last_upgrade_date { year: 2026 month: 5 day: 13 }
   license_type: RESTRICTED
 }
